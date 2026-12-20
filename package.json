@@ -1,0 +1,60 @@
+{
+  "name": "@farryq/llmdiff",
+  "version": "0.2.0",
+  "description": "Zero-dependency LLM response diff & structural evaluator — compares keyed JSONL outputs for exact/normalized match, Jaccard similarity, length delta, JSON-validity regressions & --min-similarity CI gate.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farryq/llmdiff.git"
+  },
+  "homepage": "https://github.com/farryq/llmdiff#readme",
+  "bugs": {
+    "type": "git",
+    "url": "https://github.com/farryq/llmdiff/issues"
+  },
+  "keywords": [
+    "llm",
+    "diff",
+    "eval",
+    "similarity",
+    "jsonl",
+    "regression",
+    "ai-agent",
+    "cli",
+    "ci",
+    "github-action"
+  ],
+  "bin": {
+    "llmdiff": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsup",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

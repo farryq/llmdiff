@@ -1,0 +1,38 @@
+name: "llmdiff — LLM Output Diff Evaluator"
+description: "Compare keyed JSONL LLM outputs for exact/normalized match, Jaccard similarity, length delta & JSON-validity regressions in CI."
+author: "farryq"
+branding:
+  icon: "git-compare"
+  color: "purple"
+
+inputs:
+  before:
+    description: "Path to baseline outputs JSONL file"
+    required: true
+  after:
+    description: "Path to candidate outputs JSONL file"
+    required: true
+  min-similarity:
+    description: "Minimum average Jaccard similarity % (0-100)"
+    required: false
+    default: ""
+  fail-on-json-regression:
+    description: "Fail if valid JSON outputs become invalid JSON (true/false)"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Diff LLM outputs
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.before }}" "${{ inputs.after }}")
+        if [ -n "${{ inputs.min-similarity }}" ]; then
+          ARGS+=(--min-similarity "${{ inputs.min-similarity }}")
+        fi
+        if [ "${{ inputs.fail-on-json-regression }}" = "true" ]; then
+          ARGS+=(--fail-on-json-regression)
+        fi
+        npx -y @farryq/llmdiff "${ARGS[@]}" --format markdown >> "$GITHUB_STEP_SUMMARY" || true
+        npx -y @farryq/llmdiff "${ARGS[@]}" --ci
